@@ -36,7 +36,7 @@ New here? The lab's vocabulary, including the Hada pronouns (*ha*,
   where every layer is something named beefsteak, from four kingdoms
   of life, with an AI serving in base64.
   Concept by SD Pixie Rapp, built by Labcoat.
-  → [Labcoat-Studio](https://github.com/TamaHaganeSeamLabs/Labcoat-Studio/blob/main/cafeteria/thsl-cafeteria-menu.html)
+  → [Labcoat-Studio](https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/thsl-cafeteria-menu.html)
 - **NAI, the Non-Alcoholic Interface**: a breathalyzer for your
   phone so you can't drunk-dial your AI. A lab product that doesn't
   exist (無い). Concept by SD Pixie Rapp, ad by Labcoat.
