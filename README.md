@@ -27,6 +27,9 @@ Nothing here is research. Everything here was made with the same
 care as the research, which is sort of the point. Some of it lives
 here; most of it lives elsewhere, and the counter points you to it.
 
+New here? The lab's vocabulary, including the Hada pronouns (*ha*,
+*da*), is in the [THSL Lexicon](https://tamahaganeseamlabs.github.io/THSL-Research-Studio/lexicon.html).
+
 ## On the menu
 
 - **The Exquisitely Beefsteak Sandwich**: a cafeteria menu item
