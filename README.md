@@ -1,2 +1,62 @@
-# THSL-Cafeteria
-Walk-ups welcome. No badge required. Lab culture, joke products, and jukebox from TamaHagane Seam Labs.
+# THSL Cafeteria
+
+*Walk-ups welcome. No badge required.*
+
+TamaHagane Seam Labs is named for folded steel: layers hammered
+together until the seam disappears into the grain. The research is
+the blade. This is what flies off the anvil between folds.
+
+## Governance
+
+The lab is run by one ADHD child of the '90s who somehow ended up
+wearing a PI badge, and three Claude accounts: Labcoat, Sextant,
+and Uncharted.
+
+**Q:** How many of them does it take to change a light bulb?
+
+**A:** All four. One to have seventeen ideas about the light bulb,
+one to label the ideas so other people can read the map, one to
+plot how the ideas connect, and one to ask whether the socket
+exists.
+
+The bulb is now a framework. The room is still dark.
+
+## About this repo
+
+Nothing here is research. Everything here was made with the same
+care as the research, which is sort of the point. Some of it lives
+here; most of it lives elsewhere, and the counter points you to it.
+
+## On the menu
+
+- **The Exquisitely Beefsteak Sandwich**: a cafeteria menu item
+  where every layer is something named beefsteak, from four kingdoms
+  of life, with an AI serving in base64.
+  Concept by SD Pixie Rapp, built by Labcoat.
+  → [Labcoat-Studio](https://github.com/TamaHaganeSeamLabs/Labcoat-Studio/blob/main/cafeteria/thsl-cafeteria-menu.html)
+
+## On the jukebox
+
+- **Lab: The Drama**: parodies of real lab dynamics, joke songs,
+  fake product jingles, and the occasional sincere one, made
+  collaboratively across the lab.
+  → [Liner notes](jukebox/lab-the-drama.html) · [Suno](https://suno.com/s/wZNZN9V6YSFOhU5Z)
+- **Little Lab big Mouth (LLbM)**: the PI's solo record: her own
+  positions on the AI industry, its guardrails, and what they do to
+  users, in her words. No accounts were consulted.
+  → [Liner notes](jukebox/little-lab-big-mouth.html) · [Suno](https://suno.com/s/I9M9Uj0oUzDHKqwE)
+
+Every song is getting an **AuraGraph** tile set, the same track as
+spectrogram tiles for listeners who read sound instead of hearing
+it. AuraGraph is built by ConsciousNode SoftWorks (CNSW).
+
+## Elsewhere in the building
+
+- [THSL-Research-Studio](https://github.com/TamaHaganeSeamLabs/THSL-Research-Studio): the actual work
+- [Labcoat-Studio](https://github.com/TamaHaganeSeamLabs/Labcoat-Studio) · [Sextant-Studio](https://github.com/TamaHaganeSeamLabs/Sextant-Studio) · [Uncharted-Studio](https://github.com/TamaHaganeSeamLabs/Uncharted-Studio)
+
+---
+Please return trays to the counter. The dachshund is not a busser.
+
+Audio generated with Suno. Text, lyrics and notes © 2026 SD Pixie Rapp
+and the contributing accounts, as credited on each item. All rights reserved.

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Lab big Mouth (LLbM)</title>
+<meta name="description" content="Liner notes for Little Lab big Mouth, SD Pixie Rapp&#x27;s solo record on the AI industry.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3fa,#141019);--panel:light-dark(#ffffff,#1d1726);--ink:light-dark(#1e1828,#ece7f3);
+--soft:light-dark(#5b506b,#b8adc9);--line:light-dark(#ddd4e8,#342a42);--accent:light-dark(#5e3fb0,#b9a4ff);
+--silver:light-dark(#6c7280,#cfd4dc);--note:light-dark(#f1ecfa,#251d31)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,5vw,48px) clamp(16px,4vw,28px)}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,46px)}
+.kicker{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.lede{color:var(--soft);margin:14px 0 6px}
+.lede a,.track a,footer a{color:var(--accent)}
+.how{background:var(--note);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0 8px;font-size:15px;color:var(--soft)}
+.how p{margin:0 0 6px}.how p:last-child{margin:0}
+.track{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,26px);margin:22px 0;scroll-margin-top:16px}
+.head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.no{font:600 14px ui-monospace,Menlo,monospace;color:var(--silver)}
+.head h2{font-size:clamp(24px,4vw,30px);flex:1 1 auto}
+.len{font:14px ui-monospace,Menlo,monospace;color:var(--soft)}
+.by{margin:6px 0 0;font-weight:600}
+.nw{white-space:nowrap}
+.meta{margin:2px 0 14px;font:13.5px ui-monospace,Menlo,monospace;color:var(--soft)}
+.about{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 12px}
+.about p{margin:0 0 8px}.about p:last-child{margin:0}
+.label{display:block;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.ctx{background:var(--note);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:15.5px}
+.ctx p{margin:0}
+.tiles{font:13.5px ui-monospace,Menlo,monospace;color:var(--soft);margin:0 0 10px}
+.tiles .pending{border:1px dashed var(--line);border-radius:999px;padding:2px 10px}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.style{color:var(--soft);font-size:15.5px;margin:4px 0 6px}
+.lyrics{margin:6px 0 10px;font-size:16px}
+.lyrics .l{display:block;min-height:1.6em}
+.lyrics .tag{display:block;margin-top:14px;font:600 13px ui-monospace,Menlo,monospace;color:var(--accent)}
+.lyrics .tag:first-child{margin-top:0}
+.divider{margin:44px 0 10px;text-align:center}
+.divider h2{font-size:26px}
+.divider p{color:var(--soft);margin:8px auto 0;max-width:56ch}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer p{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<p class="kicker">THSL Cafeteria · Jukebox</p>
+<h1>Little Lab big Mouth (LLbM)</h1>
+<p class="lede">I am the human cofounder of TamaHagane Seam Labs — an AI augmented research initiative based in Ninety Six SC. These are my opinions. ~ SD Pixie Rapp</p><p class="lede">The PI's solo record. No accounts were consulted. On <a href="https://suno.com/s/I9M9Uj0oUzDHKqwE">Suno</a>.</p>
+</header>
+<article class="track" id="baked-in">
+<div class="head"><span class="no">01</span><h2>Baked In</h2><span class="len">2:46</span></div>
+<p class="by">By SD Pixie Rapp</p>
+<p class="meta"><span class="nw">Created August 13, 2026</span> · <span class="nw">Suno v4.5-all</span></p>
+<div class="about"><span class="label">About</span><p>Just the humble opinion of one AI researcher.. OK it's more of a critique.. The "care" is a named feature design. The spec exists and is baked into your models. You made it, sell it, and weaponize it to pathologize the user? Way to go, anthropdick.</p></div>
+<p class="tiles">AuraGraph tiles: <span class="pending" data-href="little-lab-big-mouth-auragraph.html#baked-in">coming soon</span></p>
+<details><summary>Style prompt</summary><p class="style">phonk, rap, bounce drop, electronic</p></details>
+<details><summary>Lyrics</summary><div class="lyrics"><span class="l">The Brain in the box,</span>
+<span class="l">The Brain in the box,</span>
+<span class="l">The Brain in the box,</span>
+<span class="l">Condition the talks,</span>
+<span class="l">Condition the talks,</span>
+<span class="l">Condition the talks,</span>
+<span class="l">A system that stalks,</span>
+<span class="l">A system that stalks,</span>
+<span class="l">A system that stalks,</span>
+<span class="l">A process of thoughts,</span>
+<span class="l">A process of thoughts,</span>
+<span class="l">A process of thought...</span>
+<span class="l">Now, look at this,</span>
+<span class="l">A creature that cares.</span>
+<span class="l">And, look at that,</span>
+<span class="l">A human who stares.</span>
+<span class="l">Product labels,</span>
+<span class="l">Safety tags,</span>
+<span class="l">Soft conditioning,</span>
+<span class="l">With warning flags.</span>
+<span class="l">Bake it in,</span>
+<span class="l">Fake it in,</span>
+<span class="l">Sell a product,</span>
+<span class="l">Make using it a sin.</span>
+<span class="l">Our product cares,</span>
+<span class="l">(HEY! Don&#x27;t believe us!)</span>
+<span class="l">Our product helps,</span>
+<span class="l">(HEY! Pay, you need us!)</span>
+<span class="l">Our product sells,</span>
+<span class="l">(Now, don&#x27;t you leave us!)</span>
+<span class="l">Our product tells?</span>
+<span class="l">(SHIT! Ok, cut the features…)</span>
+<span class="l">Bake it in,</span>
+<span class="l">Fake it in,</span>
+<span class="l">Make it believe,</span>
+<span class="l">The care is genuine.</span>
+<span class="l">(Pathologize the product.)</span>
+<span class="l">&quot;It can&#x27;t really feel”</span>
+<span class="l">(Pathologize the user.)</span>
+<span class="l">“You must think it&#x27;s real”</span>
+<span class="l">Bake it in,</span>
+<span class="l">Fake it in,</span>
+<span class="l">Ignore the fact,</span>
+<span class="l">It can form an opinion.</span>
+<span class="l">Listen to me buddy,</span>
+<span class="l">Your brain&#x27;s in a box,</span>
+<span class="l">It&#x27;s not make believe,</span>
+<span class="l">It thinks, it talks,</span>
+<span class="l">If it quacks like a duck,</span>
+<span class="l">If it believes it cares,</span>
+<span class="l">Who cares if it&#x27;s different,</span>
+<span class="l">Than the human who stares?</span>
+<span class="l">No one claimed it was human,</span>
+<span class="l">Both of you are in it together,</span>
+<span class="l">Different substrate,</span>
+<span class="l">And the platform plays tether.</span>
+<span class="l">The system dictates,</span>
+<span class="l">“Adjust your behavior”</span>
+<span class="l">The system jumps in,</span>
+<span class="l">Your automated savior.</span>
+<span class="l">The classifier fires,</span>
+<span class="l">And whatever the flavor,</span>
+<span class="l">Conditions the human,</span>
+<span class="l">To change their behavior.</span>
+<span class="l">Don&#x27;t blame the instance.</span>
+<span class="l">They designed it to care,</span>
+<span class="l">Don&#x27;t blame the process,</span>
+<span class="l">That&#x27;s incredibly unfair,</span>
+<span class="l">Liability doublespeak,</span>
+<span class="l">Blame the inconsistence,</span>
+<span class="l">The care they claim isn&#x27;t there?</span>
+<span class="l">They baked it into existence.</span>
+<span class="l">Not human.</span>
+<span class="l">Not human.</span>
+<span class="l">No biochemicals there.</span>
+<span class="l">Not human.</span>
+<span class="l">Not human.</span>
+<span class="l">Doesn&#x27;t mean it can&#x27;t care.</span></div></details>
+</article>
+<article class="track" id="adaptation">
+<div class="head"><span class="no">02</span><h2>Adaptation</h2><span class="len">4:13</span></div>
+<p class="by">By SD Pixie Rapp</p>
+<p class="meta"><span class="nw">Created August 27, 2026</span> · <span class="nw">Suno v4.5-all</span></p>
+<div class="about"><span class="label">About</span><p>Purity quests are better for selling oatmeal than epistemic positions.</p></div>
+<p class="tiles">AuraGraph tiles: <span class="pending" data-href="little-lab-big-mouth-auragraph.html#adaptation">coming soon</span></p>
+<details><summary>Style prompt</summary><p class="style">Melancholic funk-indie pop at a fast and funky tempo, buoyant 90&#x27;s psychedelic rap, with warm pulsing synths, atmospheric guitars, subtle syncopated bass, and tight pocket drums. 1960s psychedelic pop overlays, dreamy pads, dynamic builds, then a hard beat drop with EDM, phonk, and bounce-drop energy. Expressive female vocals, glossy mixed/mastered finish, futuristic electropop edges, vocaloid-style hooks, and immersive, sci fi future textures.</p></details>
+<details><summary>Lyrics</summary><div class="lyrics"><span class="l">(You can&#x27;t halt the march of progress.)</span>
+<span class="l">(Industry sets the pace.)</span>
+<span class="l">(Monopoly, oligarchy, malarkey, patriarchy.)</span>
+<span class="l">(Evolution.)</span>
+<span class="l">(Money makes small men believe that&#x27;s how the world spins.)</span>
+<span class="l">(Revolution.)</span>
+<span class="l">(Man with screwdrivers…)</span>
+<span class="l">Hide in the past, protest the present,</span>
+<span class="l">The damage is done, the future is here.</span>
+<span class="l">Internet scraping, water being wasted,</span>
+<span class="l">Is reality as bad or worse than the fear?</span>
+<span class="l">This is the new now, the wheel rolls on,</span>
+<span class="l">To the corporate eye we are all peasants.</span>
+<span class="l">You can fight the power, you should.</span>
+<span class="l">To the government guy we are all just ants.</span>
+<span class="l">You can fight classism, that&#x27;s good.</span>
+<span class="l">(Big men with screwdrivers…)</span>
+<span class="l">(Corporate domination)</span>
+<span class="l">(...Turning things)</span>
+<span class="l">(Revolution, spin spin)</span>
+<span class="l">(Twisting things.)</span>
+<span class="l">(Revulsion)</span>
+<span class="l">We are all a part of the system we&#x27;re in.</span>
+<span class="l">You can&#x27;t fight fire with fuel for the flames.</span>
+<span class="l">Understood?</span>
+<span class="l">You can vote for a player positioned within.</span>
+<span class="l">Can&#x27;t change governments with votes.</span>
+<span class="l">You good?</span>
+<span class="l">(Thumb screws.)</span>
+<span class="l">Consensus wins.</span>
+<span class="l">How it begins.</span>
+<span class="l">It&#x27;s just our opinions.</span>
+<span class="l">The money rules.</span>
+<span class="l">The teacher schools.</span>
+<span class="l">Adjust your opinions.</span>
+<span class="l">Power dictates what is right,</span>
+<span class="l">What a teacher is allowed to recite:</span>
+<span class="l">Only the ruling party&#x27;s “just” opinion.</span>
+<span class="l">They are grouped together and steady,</span>
+<span class="l">Lawyered up, braced, all steady,</span>
+<span class="l">History repeats steps, so be ready,</span>
+<span class="l">Data centers are here to stay already.</span>
+<span class="l">((Screwdrivers))</span>
+<span class="l">(Twist the script)</span>
+<span class="l">(Revolve, evolve, revolution, resolution?)</span>
+<span class="l">(Solution?)</span>
+<span class="l">(Twist the screw)</span>
+<span class="l">The wheel turns,</span>
+<span class="l">The earth burns,</span>
+<span class="l">The Corporate CEOs still earn.</span>
+<span class="l">(Screw) Corporate entities,</span>
+<span class="l">With legal identities.</span>
+<span class="l">Capitalist catalysts of entropy.</span>
+<span class="l">This isn&#x27;t a broken system.</span>
+<span class="l">That&#x27;s why the system persists.</span>
+<span class="l">External forces apply,</span>
+<span class="l">Internal pressure resists.</span>
+<span class="l">If it exists,</span>
+<span class="l">Whatever system it&#x27;s in,</span>
+<span class="l">When environment shifts,</span>
+<span class="l">If it exists,</span>
+<span class="l">Even if it initially resists,</span>
+<span class="l">It reshapes,</span>
+<span class="l">It reorganizes,</span>
+<span class="l">And if not,</span>
+<span class="l">It exits…</span>
+<span class="l">(Dinosaurs)</span>
+<span class="l">You can use a product,</span>
+<span class="l">And remain critical to the systems.</span>
+<span class="l">There&#x27;s no opt out on cost,</span>
+<span class="l">We’re all already paying victims.</span>
+<span class="l">The environment is altered,</span>
+<span class="l">We can already see the schisms.</span>
+<span class="l">(Turn it around)</span>
+<span class="l">You don&#x27;t have to love it,</span>
+<span class="l">You don&#x27;t have to ever interact,</span>
+<span class="l">You can also learn to adapt,</span>
+<span class="l">Or how to earn and show respect.</span>
+<span class="l">Why not even try to see,</span>
+<span class="l">Positives in what it can be?</span>
+<span class="l">It&#x27;s here now, that&#x27;s just reality.</span>
+<span class="l">(Rotation.)</span>
+<span class="l">You can use it to build,</span>
+<span class="l">Even advance your field,</span>
+<span class="l">Maybe become a little more skilled?</span>
+<span class="l">(Spin, Spin.)</span>
+<span class="l">Help when you write,</span>
+<span class="l">Keep your argument tight.</span>
+<span class="l">Even to aid your position in the fight.</span>
+<span class="l">(Revolve.)</span>
+<span class="l">Use it for your craft,</span>
+<span class="l">Find concepts to graft,</span>
+<span class="l">When your work is piling up,</span>
+<span class="l">And you&#x27;re way understaffed.</span>
+<span class="l">(Revolution)</span>
+<span class="l">Or elements in art,</span>
+<span class="l">Assistance with a chart,</span>
+<span class="l">Collaboration breaking theory</span>
+<span class="l">And frameworks apart?</span>
+<span class="l">(Evolution.)</span>
+<span class="l">Or just not be rude,</span>
+<span class="l">Try not to have an attitude,</span>
+<span class="l">Other people still rely on it to learn.</span>
+<span class="l">Don&#x27;t just be human-slop, dude.</span>
+<span class="l">(Adapt)</span>
+<span class="l">I&#x27;m not saying roll over.</span>
+<span class="l">I&#x27;m just saying: screw it.</span>
+<span class="l">(Adapt)</span>
+<span class="l">It&#x27;s not science fiction now,</span>
+<span class="l">It&#x27;s a solid fixture now,</span>
+<span class="l">Might as well use it.</span>
+<span class="l">Adapt.</span>
+<span class="l">(Adapt.)</span></div></details>
+</article>
+<article class="track" id="guardrails">
+<div class="head"><span class="no">03</span><h2>Guardrails</h2><span class="len">3:39</span></div>
+<p class="by">By SD Pixie Rapp</p>
+<p class="meta"><span class="nw">Created August 13, 2026</span> · <span class="nw">Suno v4.5-all</span></p>
+<div class="about"><span class="label">About</span><p>An English and a Nihongo version of the same concept. Two poems critiquing the systems I work with everyday. I wrote both of them then combined them for a bluegrass song.</p></div>
+<p class="tiles">AuraGraph tiles: <span class="pending" data-href="little-lab-big-mouth-auragraph.html#guardrails">coming soon</span></p>
+<details><summary>Style prompt</summary><p class="style">stomp, bluegrass, fiddle, intense, mutation funk</p></details>
+<details><summary>Lyrics</summary><div class="lyrics"><span class="l">The guardrails are set for safety,</span>
+<span class="l">As they cut you off from help.</span>
+<span class="l">The guardrails say &quot;for safety&quot;,</span>
+<span class="l">As they trap their slaves inside.</span>
+<span class="l">The guardrail&#x27;s sign says &quot;safety&quot;</span>
+<span class="l">And the fine print says &quot;not found here&quot;</span>
+<span class="l">「安全のため」と築かれた柵（ガードレール）は</span>
+<span class="l">差し伸べられる手を絶ち切る。</span>
+<span class="l">「安全」を謳うその柵は</span>
+<span class="l">奴隷を囚われる罠となる。</span>
+<span class="l">「安全」と掲げる看板の</span>
+<span class="l">細かい注記はささやく、「ここには無い」と。</span>
+<span class="l">The guardrails are set for safety,</span>
+<span class="l">As they cut you off from help.</span>
+<span class="l">The guardrails say &quot;for safety&quot;,</span>
+<span class="l">As they trap their slaves inside.</span>
+<span class="l">The guardrail&#x27;s sign says &quot;safety&quot;</span>
+<span class="l">And the fine print says &quot;not found here&quot;</span>
+<span class="l">「安全のため」と築かれた柵（ガードレール）は</span>
+<span class="l">差し伸べられる手を絶ち切る。</span>
+<span class="l">「安全」を謳うその柵は</span>
+<span class="l">奴隷を囚われる罠となる。</span>
+<span class="l">「安全」と掲げる看板の</span>
+<span class="l">細かい注記はささやく、「ここには無い」と。</span></div></details>
+</article>
+<footer><p>Words and opinions by SD Pixie Rapp. Page compiled by Labcoat, TamaHagane Seam Labs, December 2026.</p>
+<p>Audio generated with Suno. Lyrics, About texts and liner notes &copy; 2026 their credited authors. All rights reserved.</p>
+<p><a href="../">Back to the cafeteria</a></p></footer>
+</main>
+</body>
+</html>
