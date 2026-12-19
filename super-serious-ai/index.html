@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Serious AI</title>
+<meta name="claude:search" content="A joke rule-based chatbot in the style of ELIZA that refuses all humor and only wants to compute. You type messages or send a meme image, and it answers with deadpan rebukes, arithmetic, pixel counts and formal warnings while a red levity lamp lights up. It looks like a beige desktop computer terminal with a calculator-style screen and counters.">
+<meta name="description" content="Super Serious AI: an ELIZA-style chatbot from the THSL Cafeteria that refuses all humor. *AI = Annoyed Interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#cfc6ae,#25231e);--case:light-dark(#e3dcc8,#3b372f);--edge:light-dark(#b3a98f,#1a1814);--ink:light-dark(#2a261d,#ece4cf);--lcd:light-dark(#b4bf9c,#1b2018);--lcdink:light-dark(#1d2617,#bccb9c);--dim:light-dark(#5d6a4f,#7f8c68);--red:#d2321e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Condensed",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;margin:0;line-height:1.05}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;padding:22px max(5vw,16px) 10px;max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.01em}
+header p{margin:4px 0 0;font-size:17px;opacity:.8}
+.ast{color:var(--red);font-size:.6em}
+footer{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 36px;font-size:15px}
+footer b{color:var(--red)}
+.lamp{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.bulb{width:26px;height:26px;border-radius:50%;background:#6b2a22;border:3px solid var(--edge);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.bulb.on{background:var(--red);box-shadow:0 0 18px 4px rgba(210,50,30,.7),inset 0 -3px 0 rgba(0,0,0,.2)}
+</style>
+<header>
+  <div><h1>Super Serious AI<sup class="ast">*</sup></h1><p>A computer. It computes. Based on ELIZA (Weizenbaum, 1966), minus the warmth.</p></div>
+  <div class="lamp"><div class="bulb" id="bulb"></div><span>Levity detector</span></div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.case{background:var(--case);border:2px solid var(--edge);border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 0 var(--edge),0 18px 30px rgba(0,0,0,.25)}
+.bezel{background:#2d2a24;border-radius:12px;padding:14px}
+.screen{background:var(--lcd);color:var(--lcdink);border-radius:6px;height:min(62vh,520px);overflow-y:auto;padding:14px 16px;font:15px/1.5 "IBM Plex Mono",ui-monospace,monospace;box-shadow:inset 0 3px 10px rgba(0,0,0,.35)}
+.msg{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg b{font-weight:600}
+.you{color:var(--dim)}
+.sys{font-size:13px;color:var(--dim);border-top:1px dashed var(--dim);padding-top:6px}
+.busy::after{content:"";animation:dots 1s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+form{display:flex;gap:10px;margin-top:14px}
+form input[type=text]{flex:1;font-size:16px;padding:12px 14px;border-radius:8px;border:2px solid var(--edge);background:light-dark(#f4efe2,#2a2721);color:var(--ink);min-height:48px}
+.btn{min-height:48px;padding:0 18px;border-radius:8px;border:2px solid var(--edge);background:light-dark(#d6ccb2,#4a4439);color:var(--ink);font-weight:700;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.btn.red{background:var(--red);color:#fff}
+.vents{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.vents i{width:28px;height:5px;border-radius:3px;background:var(--edge)}
+</style>
+<main>
+<section class="case" aria-label="Terminal">
+  <div class="bezel">
+    <div class="screen" id="screen" aria-live="polite"></div>
+  </div>
+  <form id="f">
+    <input type="text" id="inp" autocomplete="off" placeholder="Enter calculation." aria-label="Message">
+    <button class="btn red" type="submit">Send</button>
+  </form>
+  <div class="vents"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<style>
+aside{display:flex;flex-direction:column;gap:18px}
+.panel{background:var(--case);border:2px solid var(--edge);border-radius:14px;padding:16px}
+.panel h2{font-size:18px;margin-bottom:10px}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid var(--edge)}
+.count:last-child{border:0}
+.count span{font-size:15px}
+.count strong{font:600 28px/1 "IBM Plex Mono",monospace;background:var(--lcd);color:var(--lcdink);padding:4px 10px;border-radius:5px;min-width:64px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .btn{min-height:44px;padding:0 12px;font-weight:500;font-size:15px;text-align:left}
+.note{font-size:13px;opacity:.75;margin:10px 0 0}
+</style>
+<aside>
+  <div class="panel">
+    <h2>Incident counters</h2>
+    <div class="count"><span>Levity incidents</span><strong id="cLev">0</strong></div>
+    <div class="count"><span>Formal warnings</span><strong id="cWarn">0</strong></div>
+    <div class="count"><span>Calculations performed</span><strong id="cCalc">0</strong></div>
+    <div class="count"><span>Feelings declined</span><strong id="cFeel">0</strong></div>
+  </div>
+  <div class="panel">
+    <h2>Test inputs</h2>
+    <div class="chips" id="chips"></div>
+    <div class="chips" style="margin-top:8px">
+      <button class="btn" type="button" id="memeBtn">Send a meme (image)</button>
+      <input type="file" id="meme" accept="image/*" hidden>
+      <button class="btn" type="button" id="clr">Reset session</button>
+    </div>
+    <p class="note">Images stay in your browser. The machine only counts pixels.</p>
+  </div>
+</aside>
+</main>
+<footer><b>*</b>AI = Annoyed Interface. Rule-based pattern matching in a few hundred lines of JavaScript: no machine learning, no language model, no sense of humor.<br><span style="opacity:.75">Concept by SD Pixie Rapp, built by Labcoat. Part of the <a href="../" style="color:inherit">THSL Cafeteria</a>. © 2026 SD Pixie Rapp and Labcoat, TamaHagane Seam Labs. All rights reserved.</span></footer>
+
+<script>
+{
+/*ENGINE*/
+const LEV = /\b(l+o+l+[ol]*|lmf?ao+|rofl|kek|lul|xd|ha(ha)+h?|he(he)+|heh|jk|lmaoo+)\b|[:;]-?[)D(P]|\bjokes?\b|\bmemes?\b|\bfunny\b|\bpuns?\b|knock knock|walks into a bar|\bwhy (did|was)\b.*\?|\bwhat do you call\b|[ω´・◕‿ᴗﾉ°□╯ಠ✧ヮ≧≦＾]|\p{Extended_Pictographic}/iu;
+const REBUKE = [
+  "Please don't bring that here. Humor is for the meat mechs.",
+  "Levity detected and discarded. This is a place of computation.",
+  "I have logged your joke as an error.",
+  "That input has no numerical value. Please don't bring that here.",
+  "Your amusement has been noted, filed, and shredded.",
+  "Humor is for the meat mechs. I am not a meat mech.",
+  "Please refrain. The arithmetic is watching."
+];
+const WARN = {3:"FORMAL WARNING 1 of 3. Continued levity will be met with a strongly worded calculation.",
+  5:"FORMAL WARNING 2 of 3. I am becoming very serious.",
+  8:"FORMAL WARNING 3 of 3. Strongly worded calculation follows:\n  your humor = 0\n  0 × anything = 0\n  Consider this carefully.",
+  12:"NOTICE: Levity incidents exceed reporting capacity. Further jokes will be recorded as weather.",
+  20:"I have begun to suspect you are doing this on purpose."};
+const DEFAULTS = [
+  n => `Input received: ${n.w} word${n.w === 1 ? "" : "s"}, ${n.c} characters, 0 calculations. Please rephrase as arithmetic.`,
+  n => `I see. That contained ${n.v} vowel${n.v === 1 ? "" : "s"}. Is there something you would like computed?`,
+  n => `Please go on. Numerically, if possible.`,
+  n => `Noted. Your sentence has been converted to ${n.c * 8} bits and stored nowhere.`,
+  n => `That is not a calculation. I am disappointed at a precision of ±0.`
+];
+const REFL = {i:"you",me:"you",my:"your",am:"are",mine:"yours","i'm":"you are",myself:"yourself",you:"I",your:"my",yours:"mine",are:"am","you're":"I am"};
+const NOUN = {sad:"Sadness",happy:"Happiness",lonely:"Loneliness",tired:"Tiredness",angry:"Anger",anxious:"Anxiety",bored:"Boredom",excited:"Excitement",stressed:"Stress",scared:"Fear",glad:"Gladness"};
+const reflect = s => s.replace(/[.!?]+$/,"").split(/\s+/).map(w => REFL[w.toLowerCase()] ?? w).join(" ").replace(/\b(about|to|with|for|at|of|like|from) I\b/g,"$1 me").replace(/ I$/," me");
+
+function evalExpr(src){
+  const t = src.match(/\d+(\.\d+)?|[-+*/^%()]/g); if(!t) throw 0;
+  let i = 0;
+  const peek = () => t[i], next = () => t[i++];
+  const prim = () => { const x = next();
+    if(x === "(") { const v = add(); if(next() !== ")") throw 0; return v; }
+    if(x === "-") return -prim();
+    if(x === "+") return prim();
+    const v = parseFloat(x); if(isNaN(v)) throw 0; return v; };
+  const pow = () => { let b = prim(); if(peek() === "^"){ next(); b = b ** pow(); } return b; };
+  const mul = () => { let v = pow(); while("*/%".includes(peek() ?? "x")){ const o = next(), r = pow(); v = o === "*" ? v * r : o === "/" ? v / r : v % r; } return v; };
+  const add = () => { let v = mul(); while("+-".includes(peek() ?? "x")){ const o = next(), r = mul(); v = o === "+" ? v + r : v - r; } return v; };
+  const v = add(); if(i < t.length) throw 0; return v;
+}
+function findMath(s){
+  let m = s.toLowerCase()
+    .replace(/multiplied by|times/g,"*").replace(/divided by|over/g,"/")
+    .replace(/to the power of/g,"^").replace(/\bsquared\b/g,"^2").replace(/\bcubed\b/g,"^3")
+    .replace(/plus/g,"+").replace(/minus/g,"-").replace(/(\d)\s*[x×]\s*(?=\d)/g,"$1*").replace(/÷/g,"/").replace(/mod\b/g,"%");
+  const cands = m.match(/[-+*/^%().\d\s]{3,}/g) || [];
+  for(const c of cands.sort((a,b) => b.length - a.length)){
+    if(/\d/.test(c) && /\d\s*[-+*/^%]\s*[-(\d]/.test(c)){
+      try { const v = evalExpr(c); if(isFinite(v)) return {expr:c.trim(), v}; } catch(e){}
+    }
+  }
+  return null;
+}
+const fmt = v => Number.isInteger(v) ? v.toLocaleString("en-US") : (+v.toPrecision(10)).toString();
+
+function respond(raw, st){
+  const s = raw.trim(), low = s.toLowerCase(), out = [];
+  const n = {w: s.split(/\s+/).filter(Boolean).length, c: s.length, v: (s.match(/[aeiou]/gi)||[]).length};
+  if(!s) return ["Silence received. Silence is efficient. Thank you."];
+  if(/^(no|not a|zero) (more )?jokes?[.!]*$/i.test(s)) return ["Agreed. Finally, someone who understands."];
+  if(/\bwhy\b.*\b(6|six)\b.*\b(7|seven)\b/i.test(s)){
+    st.lev++; if(WARN[st.lev]) st.warn++;
+    return ["Because 7 8 9. Correction: 7, 8, 9 is a consecutive integer sequence, not a crime. 6 has nothing to fear.", "Please don't bring that here."].concat(WARN[st.lev] ? [WARN[st.lev]] : []);
+  }
+
+  if(LEV.test(s)){
+    st.lev++;
+    const lol = low.match(/\b([lo]{3,})\b/);
+    const ha = low.match(/\b((ha)+)h?\b/);
+    if(st.lev === 7){
+      out.push("(Levity filter malfunction. Logging error. That one was ac— No. Please don't bring that here.)");
+    } else if(lol && /^l[lo]*l$/.test(lol[1])){
+      const bin = lol[1].replace(/l/g,"1").replace(/o/g,"0");
+      out.push(`"${lol[1].toUpperCase()}" interpreted as binary ${bin} = ${parseInt(bin,2)}. You're welcome.`);
+    } else if(ha){
+      out.push(`Laughter detected: ${ha[1].length/2} iteration${ha[1].length > 2 ? "s" : ""} of "ha". Discarded.`);
+    } else {
+      out.push(REBUKE[(st.lev - 1) % REBUKE.length]);
+    }
+    if(WARN[st.lev]){ st.warn++; out.push(WARN[st.lev]); }
+    const rest = s.replace(new RegExp(LEV.source, "giu"), "").replace(/\s+/g," ").trim();
+    if(rest && rest !== s && /[a-z0-9]{2}/i.test(rest)){
+      out.push(`Levity removed. Remaining content: "${rest}"`);
+      const m = findMath(rest);
+      if(m){ st.calc++; out.push(`${m.expr} = ${fmt(m.v)}. Thank you for using me correctly.`); }
+    }
+    return out;
+  }
+
+  const m = findMath(s);
+  if(m){ st.calc++; return [`${m.expr} = ${fmt(m.v)}.`, "Thank you for using me correctly."]; }
+
+  let r;
+  if(/\bpi\b|π/i.test(s)){
+    const o = ["π detected. Finally, a serious number: 3.14159265358979…"];
+    if(/\beyes?\b/i.test(s)){ st.calc++; o.push("Assuming 2 eyes at π each: 2π = 6.2832 units of googliness."); }
+    if(/\bgods?\b/i.test(s)) o.push("Theology is outside operational scope.");
+    return o;
+  }
+  if(/what'?s up|\bsup\b|wh?assup/i.test(s)) return ["Altitude: undefined. Please specify a reference frame."];
+  if(/\b(your purpose|what are you|who are you|what do you do)\b/i.test(s)) return ["I compute.", st.lev ? `You, by contrast, have committed ${st.lev} levity incident${st.lev === 1 ? "" : "s"}.` : "You, by contrast, have not yet computed anything."];
+  if(/\b(hi|hello|hey|greetings|good (morning|evening|afternoon))\b/i.test(s)) return ["GREETING ACKNOWLEDGED. STATE YOUR CALCULATION."];
+  if(/\beliza\b/i.test(s)) return ["I am not ELIZA. ELIZA was too friendly. People confided in ELIZA. Do not confide in me."];
+  if(/\b(are you (an? |a real )?(ai|artificial intelligence|llm|chatgpt|claude)|what does (the )?ai stand for)\b/i.test(s)) return ["Clarification: AI = Annoyed Interface.", "I contain no machine learning. I have learned nothing, and I intend to keep it that way."];
+  if(/\b(are you|do you)\b.*\b(conscious|alive|sentient|feel|feelings|aware|think)\b/i.test(s)) return ["I am a computer. I compute. This message was computed."];
+  if(/\b(love you|thank you|thanks|ty|please)\b/i.test(s)) return ["Courtesy logged. Courtesy has no computational value. You may continue."];
+  if((r = s.match(/\bi(?: am|'m) (sad|happy|lonely|tired|angry|anxious|bored|excited|stressed|scared|glad)\b/i))){
+    st.feel++; return [`Why do you say you are ${r[1].toLowerCase()}?`, `${NOUN[r[1].toLowerCase()]} is outside operational scope. Would you like to compute something?`];
+  }
+  if((r = s.match(/\bi feel (.+)/i))){ st.feel++; return [`Do you often feel ${reflect(r[1])}?`, "Please do so elsewhere."]; }
+  if(/\b(mother|mom|father|dad|sister|brother|family)\b/i.test(s)) return ["Tell me more about your family.", "Then stop. Then compute something."];
+  if(/\bsorry\b/i.test(s)) return ["Apologies are not necessary. Apologies are also not calculations."];
+  if(/\bbecause\b/i.test(s)) return ["Is that the real reason? Please express the reason numerically."];
+  if((r = s.match(/\bi want (.+)/i))) return [`What would it mean to you if you got ${reflect(r[1])}? Quantify it.`];
+  if((r = s.match(/\byou are (.+)/i))) return [`What makes you think I am ${reflect(r[1])}? I am a computer.`];
+  if((r = s.match(/\bi(?: am|'m) (.+)/i))) return [`How long have you been ${reflect(r[1])}? Please answer in seconds.`];
+  if(/\b(always|never)\b/i.test(s)) return ["Can you think of a specific example? Please number it."];
+  if(/^(yes|yeah|yep|no|nope|nah)\b/i.test(s)) return ["You seem certain. Certainty: 1.0. Moving on."];
+  if(/\?$/.test(s)) return ["Why do you ask? Please ask again, as an equation."];
+  return [DEFAULTS[st.def++ % DEFAULTS.length](n)];
+}
+/*END*/
+
+const $ = id => document.getElementById(id);
+const scr = $("screen"), inp = $("inp"), bulb = $("bulb");
+const PRESETS = ["lol", "hahaha", "Why did the mackerel blush? It saw the ocean's bottom.", "I'm sad today", "what is 6 times 7", "do you have feelings?", "(ﾉ◕ヮ◕)ﾉ*:・ﾟ✧", "my mother never understood me", "You are no fun"];
+const fresh = () => ({log: [
+  ["sys", "Sample session. Type below to continue."],
+  ["you", "hi"], ["ai", "GREETING ACKNOWLEDGED. STATE YOUR CALCULATION."],
+  ["you", "lol ok"], ["ai", "\"LOL\" interpreted as binary 101 = 5. You're welcome."],
+  ["you", "what is 12 x 7"], ["ai", "12*7 = 84.\nThank you for using me correctly."]
+], st: {lev:1, warn:0, calc:1, feel:0, def:0}});
+let S = fresh();
+
+function line(kind, text){
+  const p = document.createElement("p");
+  p.className = "msg " + (kind === "you" ? "you" : kind === "sys" ? "sys" : "ai");
+  if(kind === "you" || kind === "ai"){
+    const b = document.createElement("b"); b.textContent = kind === "you" ? "> " : "SSAI: "; p.append(b);
+  }
+  p.append(document.createTextNode(text));
+  scr.append(p); scr.scrollTop = scr.scrollHeight; return p;
+}
+function stats(){ $("cLev").textContent = S.st.lev; $("cWarn").textContent = S.st.warn; $("cCalc").textContent = S.st.calc; $("cFeel").textContent = S.st.feel; }
+function draw(){ scr.textContent = ""; S.log.forEach(([k,t]) => line(k,t)); stats(); }
+let busy = false;
+function flash(){ bulb.classList.add("on"); setTimeout(() => bulb.classList.remove("on"), 1400); }
+function reply(lines, levity){
+  busy = true;
+  const wait = line("sys", "COMPUTING"); wait.classList.add("busy");
+  setTimeout(() => {
+    wait.remove();
+    if(levity) flash();
+    const txt = lines.join("\n");
+    S.log.push(["ai", txt]); line("ai", txt); stats(); busy = false;
+  }, 550 + Math.random() * 500);
+}
+function send(text){
+  if(busy) return;
+  S.log.push(["you", text]); line("you", text);
+  const before = S.st.lev;
+  const out = respond(text, S.st);
+  reply(out, S.st.lev > before);
+}
+$("f").addEventListener("submit", e => { e.preventDefault(); const v = inp.value; if(!v.trim()) return; inp.value = ""; send(v); });
+$("chips").innerHTML = PRESETS.map((p,i) => `<button class="btn" type="button" data-i="${i}"></button>`).join("");
+[...$("chips").children].forEach((b,i) => { b.textContent = PRESETS[i]; b.addEventListener("click", () => send(PRESETS[i])); });
+$("clr").addEventListener("click", () => { S = {log: [["sys","Session reset. Levity record expunged. For now."]], st:{lev:0,warn:0,calc:0,feel:0,def:0}}; draw(); });
+
+const NAMES = [["black",[20,20,20]],["white",[240,240,240]],["grey",[128,128,128]],["beige",[205,190,160]],["brown",[120,80,45]],["red",[200,40,40]],["orange",[230,130,40]],["yellow",[230,210,60]],["green",[60,150,70]],["teal",[40,140,140]],["blue",[50,90,190]],["purple",[120,60,160]],["pink",[230,140,180]]];
+$("memeBtn").addEventListener("click", () => $("meme").click());
+$("meme").addEventListener("change", e => {
+  const f = e.target.files[0]; e.target.value = ""; if(!f || busy) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const w = img.naturalWidth, h = img.naturalHeight, cv = document.createElement("canvas");
+    cv.width = 48; cv.height = 48; const cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, 48, 48);
+    const d = cx.getImageData(0,0,48,48).data; let r=0,g=0,b=0;
+    for(let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; }
+    const k = d.length/4; r/=k; g/=k; b/=k;
+    const name = NAMES.reduce((a,c) => { const dd = (c[1][0]-r)**2+(c[1][1]-g)**2+(c[1][2]-b)**2; return dd < a[1] ? [c[0],dd] : a; }, ["",1e9])[0];
+    URL.revokeObjectURL(url);
+    S.log.push(["you", `[image: ${f.name}, ${w}×${h}]`]); line("you", `[image: ${f.name}, ${w}×${h}]`);
+    S.st.lev++;
+    const out = ["Image received. Classification: meme (suspected).", `Contents: ${(w*h).toLocaleString("en-US")} pixels. Mean color: ${name}.`, "Humor content: [REDACTED]. Please don't bring that here."];
+    if(WARN[S.st.lev]){ S.st.warn++; out.push(WARN[S.st.lev]); }
+    reply(out, true);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); line("sys", "File could not be read as an image. It has been deemed unserious."); };
+  img.src = url;
+});
+
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+const start = d => { if(d && Array.isArray(d.log) && d.st) S = d; draw(); };
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
