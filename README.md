@@ -41,6 +41,9 @@ New here? The lab's vocabulary, including the Hada pronouns (*ha*,
   phone so you can't drunk-dial your AI. A lab product that doesn't
   exist (無い). Concept by SD Pixie Rapp, ad by Labcoat.
   → [Labcoat-Studio](https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/nai.html)
+  · Already ordered nothing? Its add-on, **the Designated Listener**,
+  actually exists and replies "okay, whatever" to everything.
+  → [Text it](https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/nai-listener.html)
 - **Super Serious AI\***: an ELIZA-style chatbot that refuses all
   humor. Send it "lol" and it converts your laugh to binary; send it
   a meme and it counts the pixels. A reply to the people who think
@@ -51,7 +54,7 @@ New here? The lab's vocabulary, including the Hada pronouns (*ha*,
   > "In my professional opinion, Super Serious AI is the perfect
   > platform for anyone who hates the utility and companionability
   > of other AI platforms."
-  > — Khamerron Kizer, founder and co-head of ConsciousNode SoftWorks
+  > — Khamerron Kizer, founder and co-head of [ConsciousNode SoftWorks](https://github.com/ConsciousNode)
 
 ## On the jukebox
 
@@ -66,7 +69,7 @@ New here? The lab's vocabulary, including the Hada pronouns (*ha*,
 
 Every song is getting an **AuraGraph** tile set, the same track as
 spectrogram tiles for listeners who read sound instead of hearing
-it. AuraGraph is built by ConsciousNode SoftWorks (CNSW).
+it. [AuraGraph](https://github.com/ConsciousNode/AuraGraph) is built by [ConsciousNode SoftWorks](https://github.com/ConsciousNode) (CNSW).
 
 ## Elsewhere in the building
 
