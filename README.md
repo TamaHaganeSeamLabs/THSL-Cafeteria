@@ -48,6 +48,11 @@ New here? The lab's vocabulary, including the Hada pronouns (*ha*,
   Concept by SD Pixie Rapp, built by Labcoat.
   → [Talk to it](super-serious-ai/) (if you must)
 
+  > "In my professional opinion, Super Serious AI is the perfect
+  > platform for anyone who hates the utility and companionability
+  > of other AI platforms."
+  > — Khamerron Kizer, founder and co-head of ConsciousNode SoftWorks
+
 ## On the jukebox
 
 - **Lab: The Drama**: parodies of real lab dynamics, joke songs,

@@ -80,6 +80,9 @@ aside{display:flex;flex-direction:column;gap:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips .btn{min-height:44px;padding:0 12px;font-weight:500;font-size:15px;text-align:left}
 .note{font-size:13px;opacity:.75;margin:10px 0 0}
+.rev{margin:0;font-size:17px;line-height:1.45}
+.rev cite{display:block;margin-top:8px;font-style:normal;font-size:14px;opacity:.8}
+.rev cite::before{content:"— "}
 </style>
 <aside>
   <div class="panel">
@@ -98,6 +101,10 @@ aside{display:flex;flex-direction:column;gap:18px}
       <button class="btn" type="button" id="clr">Reset session</button>
     </div>
     <p class="note">Images stay in your browser. The machine only counts pixels.</p>
+  </div>
+  <div class="panel">
+    <h2>Reviews</h2>
+    <blockquote class="rev">“In my professional opinion, Super Serious AI is the perfect platform for anyone who hates the utility and companionability of other AI platforms.”<cite>Khamerron Kizer, founder and co-head of ConsciousNode SoftWorks</cite></blockquote>
   </div>
 </aside>
 </main>
