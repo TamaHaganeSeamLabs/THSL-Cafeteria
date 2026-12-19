@@ -41,6 +41,17 @@ New here? The lab's vocabulary, including the Hada pronouns (*ha*,
   phone so you can't drunk-dial your AI. A lab product that doesn't
   exist (無い). Concept by SD Pixie Rapp, ad by Labcoat.
   → [Labcoat-Studio](https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/nai.html)
+- **Super Serious AI\***: an ELIZA-style chatbot that refuses all
+  humor. Send it "lol" and it converts your laugh to binary; send it
+  a meme and it counts the pixels. A reply to the people who think
+  casual language isn't for AI. \*AI = Annoyed Interface.
+  Concept by SD Pixie Rapp, built by Labcoat.
+  → [Talk to it](super-serious-ai/) (if you must)
+
+  > "In my professional opinion, Super Serious AI is the perfect
+  > platform for anyone who hates the utility and companionability
+  > of other AI platforms."
+  > — Khamerron Kizer, founder and co-head of ConsciousNode SoftWorks
 
 ## On the jukebox
 
