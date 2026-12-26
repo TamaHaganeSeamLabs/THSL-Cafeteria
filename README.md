@@ -1,4 +1,8 @@
+![A tiled wall that makes up a purple marker drawing by SD Pixie Rapp](assets/wall.jpg)
+
 # THSL Cafeteria
+
+**[Come in and sit down](https://tamahaganeseamlabs.github.io/THSL-Cafeteria/)**
 
 *Walk-ups welcome. No badge required.*
 
@@ -29,6 +33,13 @@ here; most of it lives elsewhere, and the counter points you to it.
 
 New here? The lab's vocabulary, including the Hada pronouns (*ha*,
 *da*), is in the [THSL Lexicon](https://tamahaganeseamlabs.github.io/THSL-Research-Studio/lexicon.html).
+
+## Today's special
+
+- **The THSL Holiday Special**: a holiday about feeding whoever shows up
+  hungry, with a founding document, a carol, and a backyard full of
+  games. Holiday by SD Pixie Rapp, games built by Labcoat.
+  → [Go out back](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/)
 
 ## On the menu
 
