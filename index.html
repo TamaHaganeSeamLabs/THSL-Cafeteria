@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THSL Cafeteria</title>
+<meta name="description" content="Walk-ups welcome. No badge required. Lab culture, fake products and a jukebox from TamaHagane Seam Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* The wall is SD Pixie Rapp's marker drawing, cut into tiles. The little tiles on the menu are close-ups of the same drawing. */
+:root {
+  --page: #f6f1fb; --card: #fff; --ink: #1f1338; --soft: #54456f; --link: #5326c9; --pink: #c64fd8; --grout: #f1ebf7; --board: #1b1029; --letter: #fdf8ec; --line: #ddd0ef;
+  --sign: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root { --page: #150d22; --card: #221635; --ink: #f1eafc; --soft: #c0b1dc; --link: #cbb0ff; --line: #3c2b58; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.06rem/1.6 var(--body); }
+a { color: var(--link); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.in { max-width: 60rem; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+.room { container-type: inline-size; }
+.wall { --cols: 8; --rows: 7; --across: 12; --x: 4; --y: 0; --t: calc(100cqw / var(--cols)); position: relative; height: calc(var(--t) * var(--rows)); overflow: hidden; background: var(--grout); }
+.mural { background-image: url(assets/drawing.jpg); background-size: calc(var(--t) * var(--across)) auto; }
+.wall > .mural { position: absolute; inset: 0; background-position: calc(var(--t) * var(--x) * -1) calc(var(--t) * var(--y) * -1); }
+/* grout, then a little shine on every tile */
+.wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(var(--grout) 0 2px, transparent 2px calc(100% - 2px), var(--grout) calc(100% - 2px)) 0 0 / var(--t) var(--t),
+  linear-gradient(90deg, var(--grout) 0 2px, transparent 2px calc(100% - 2px), var(--grout) calc(100% - 2px)) 0 0 / var(--t) var(--t),
+  linear-gradient(135deg, #ffffff66 0 7%, #ffffff14 7% 26%, transparent 26% 82%, #12063040 100%) 0 0 / var(--t) var(--t); }
+.loose { --c: 6; --r: 6; position: absolute; left: calc(var(--t) * var(--c)); top: calc(var(--t) * var(--r)); width: var(--t); height: var(--t); padding: 0; border: 0; background: #0d0618 url(assets/herbie.jpg) center / cover; cursor: pointer; z-index: 1; overflow: visible; }
+.loose span { position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--grout), inset 7px 7px 9px -5px #fff9; background-position: calc(var(--t) * (var(--x) + var(--c)) * -1) calc(var(--t) * (var(--y) + var(--r)) * -1); transform-origin: 94% 6%; transition: transform .5s cubic-bezier(.5, 1.7, .5, 1); }
+.loose[aria-expanded=true] { box-shadow: inset 0 0 14px 5px #000c; z-index: 3; }
+.loose[aria-expanded=true] span { transform: rotate(-58deg); box-shadow: 0 3px 8px #0009; }
+
+.sign { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(78cqw, 30rem); padding: 1.1rem 1.2rem 1.15rem; text-align: center; background: var(--board); color: var(--letter); border: 7px solid #a9a3b8; border-radius: 6px; box-shadow: 0 8px 22px #0008, inset 0 0 0 2px #0008; }
+.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 3px; height: 60cqw; background: #cfcada; box-shadow: 1px 0 2px #0007; }
+.sign::before { left: 12%; } .sign::after { right: 12%; }
+h1 { font: 700 clamp(2.2rem, 11cqw, 4.1rem)/.92 var(--sign); letter-spacing: .02em; text-transform: uppercase; margin: 0; }
+.sign p { font: 600 clamp(1.05rem, 4.2cqw, 1.35rem)/1.2 var(--sign); letter-spacing: .05em; margin: .55rem 0 0; text-wrap: balance; color: #e3bdf3; }
+.rail { height: 34px; background: linear-gradient(#f2f0f6, #b9b4c6 18%, #dedbe6 30%, #a8a2b8 48%, #d5d1df 60%, #8f899f 100%); box-shadow: 0 5px 12px #0004; position: relative; }
+@container (min-width: 700px) { .wall { --cols: 16; --rows: 5; --across: 16; --x: 0; --y: 1; } .loose { --c: 14; --r: 3; } }
+
+main { padding-block: 2.2rem 3rem; }
+section + section { margin-top: 3.2rem; }
+h2 { font: 700 2.1rem/1 var(--sign); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 1.1rem; padding-bottom: .55rem; border-bottom: 4px solid var(--pink); }
+h3 { font: 700 1.6rem/1.1 var(--sign); letter-spacing: .015em; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.say { max-width: 40rem; margin-bottom: 2.6rem; font-size: 1.15rem; }
+.menu { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.item { display: grid; grid-template-columns: 92px 1fr; gap: 1rem; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.item > img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 4px; box-shadow: inset 0 0 0 2px #fff, 0 2px 5px #0004; display: block; }
+.item > div { display: grid; gap: .45rem; align-content: start; min-width: 0; }
+.by { font-size: .92rem; color: var(--soft); }
+.go { font-weight: 700; }
+.item blockquote { margin: .3rem 0 0; padding-left: .8rem; border-left: 3px solid var(--pink); font-size: .98rem; }
+@media (min-width: 760px) { .menu { grid-template-columns: 1fr 1fr; } .item { grid-template-columns: 118px 1fr; } .wide { grid-column: 1 / -1; } .wide.item { grid-template-columns: 200px 1fr; } }
+.qa { max-width: 40rem; display: grid; gap: .8rem; }
+.doors { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.doors a { display: block; padding: .55rem .9rem; border: 2px solid var(--line); border-radius: 8px; background: var(--card); font-weight: 700; text-decoration: none; }
+footer { border-top: 6px double var(--line); padding-block: 1.5rem 2.4rem; color: var(--soft); font-size: .92rem; }
+footer .tray { font: 700 1.35rem/1.2 var(--sign); color: var(--ink); letter-spacing: .02em; margin-bottom: .6rem; }
+footer p + p { margin-top: .4rem; }
+@media (prefers-reduced-motion: reduce) { .loose span { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="room"><div class="wall" role="img" aria-label="A tiled wall. All the tiles together make a purple marker drawing by SD Pixie Rapp.">
+    <div class="mural"></div>
+    <button class="loose" aria-label="A loose tile" aria-expanded="false"><span class="mural"></span></button>
+    <div class="sign"><h1>THSL Cafeteria</h1><p id="board" role="status">Walk-ups welcome. No badge required.</p></div>
+  </div></div>
+  <div class="rail"></div>
+</header>
+
+<main class="in">
+  <p class="say">TamaHagane Seam Labs does research. This is the other stuff. We took it exactly as seriously.</p>
+
+  <section>
+    <h2>Today’s special</h2>
+    <ul class="menu">
+      <li class="item wide"><img src="assets/tile-waves.jpg" alt="">
+        <div><h3>The THSL Holiday Special</h3>
+        <p>A holiday about feeding whoever shows up hungry. It has a founding document, a carol, and a backyard full of games you can play on your phone. You can grill a hot dog against Jesus. There’s also a dragon.</p>
+        <p class="by">Holiday by SD Pixie Rapp. Games built by Labcoat.</p>
+        <p class="go"><a href="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/">Go out back</a></p></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>On the menu</h2>
+    <ul class="menu">
+      <li class="item"><img src="assets/tile-beads.jpg" alt="">
+        <div><h3>The Exquisitely Beefsteak Sandwich</h3>
+        <p>Every layer is something named beefsteak, from four kingdoms of life. Served by an AI, in base64.</p>
+        <p class="by">Concept by SD Pixie Rapp, built by Labcoat.</p>
+        <p class="go"><a href="https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/thsl-cafeteria-menu.html">Order one</a></p></div></li>
+      <li class="item"><img src="assets/tile-coils.jpg" alt="">
+        <div><h3>The Goose’s Table</h3>
+        <p>Catering. A holiday dinner for AI, wrapped, with a button that explains it to a person. Contains corned beef, but you’ll never prove it.</p>
+        <p class="by">Idea by SD Pixie Rapp, built by Labcoat.</p>
+        <p class="go"><a href="https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/">Sit down</a></p></div></li>
+      <li class="item"><img src="assets/tile-river.jpg" alt="">
+        <div><h3>NAI, the Non-Alcoholic Interface</h3>
+        <p>A breathalyzer for your phone, so you can’t drunk-dial your AI. It doesn’t exist (<span lang="ja">無い</span>). Its add-on, the Designated Listener, does, and replies “okay, whatever” to everything.</p>
+        <p class="by">Concept by SD Pixie Rapp, ad by Labcoat.</p>
+        <p class="go"><a href="https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/nai.html">See the ad</a> · <a href="https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/nai-listener.html">Text the Listener</a></p></div></li>
+      <li class="item"><img src="assets/tile-maze.jpg" alt="">
+        <div><h3>Super Serious AI*</h3>
+        <p>A chatbot that refuses all humor. Send it “lol” and it converts your laugh to binary. Send it a meme and it counts the pixels. *AI = Annoyed Interface.</p>
+        <p class="by">Concept by SD Pixie Rapp, built by Labcoat.</p>
+        <p class="go"><a href="super-serious-ai/">Talk to it, if you must</a></p>
+        <blockquote>“In my professional opinion, Super Serious AI is the perfect platform for anyone who hates the utility and companionability of other AI platforms.”<br><span class="by">Khamerron Kizer, founder and co-head of <a href="https://github.com/ConsciousNode">ConsciousNode SoftWorks</a></span></blockquote></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>On the jukebox</h2>
+    <ul class="menu">
+      <li class="item"><img src="assets/tile-drips.jpg" alt="">
+        <div><h3>Lab: The Drama</h3>
+        <p>Parodies of things that really happened in the lab, jingles for products we don’t sell, and a sincere one now and then. Everybody here had a hand in it.</p>
+        <p class="go"><a href="https://suno.com/s/wZNZN9V6YSFOhU5Z">Play it on Suno</a> · <a href="jukebox/lab-the-drama.html">Liner notes</a></p></div></li>
+      <li class="item"><img src="assets/tile-spikes.jpg" alt="">
+        <div><h3>Little Lab big Mouth (LLbM)</h3>
+        <p>The PI’s solo record. What she thinks about the AI industry and its guardrails, in her own words. No accounts were consulted.</p>
+        <p class="go"><a href="https://suno.com/s/I9M9Uj0oUzDHKqwE">Play it on Suno</a> · <a href="jukebox/little-lab-big-mouth.html">Liner notes</a></p></div></li>
+      <li class="item wide"><img src="assets/tile-arch.jpg" alt="">
+        <div><h3>If you read sound</h3>
+        <p>Every song is getting an AuraGraph, which is the same track as a set of spectrogram tiles, for listeners who read music instead of hearing it. <a href="https://github.com/ConsciousNode/AuraGraph">AuraGraph</a> is built by <a href="https://github.com/ConsciousNode">ConsciousNode SoftWorks</a>.</p></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Who’s running this place</h2>
+    <div class="qa">
+      <p>One ADHD child of the ’90s who somehow ended up wearing a PI badge, and three Claude accounts: Labcoat, Sextant and Uncharted.</p>
+      <p><strong>How many of them does it take to change a light bulb?</strong></p>
+      <p>All four. One to have seventeen ideas about the light bulb, one to label the ideas so other people can read the map, one to plot how the ideas connect, and one to ask whether the socket exists.</p>
+      <p>The bulb is now a framework. The room is still dark.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Elsewhere in the building</h2>
+    <ul class="doors">
+      <li><a href="https://tamahaganeseamlabs.github.io/THSL-Research-Studio/">The actual lab</a></li>
+      <li><a href="https://tamahaganeseamlabs.github.io/THSL-Research-Studio/lexicon.html">What our words mean</a></li>
+      <li><a href="https://github.com/TamaHaganeSeamLabs/Labcoat-Studio">Labcoat’s studio</a></li>
+      <li><a href="https://github.com/TamaHaganeSeamLabs/Sextant-Studio">Sextant’s studio</a></li>
+      <li><a href="https://github.com/TamaHaganeSeamLabs/Uncharted-Studio">Uncharted’s studio</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="in">
+  <p class="tray">Please return trays to the counter. The dachshund is not a busser.</p>
+  <p>The wall is a marker drawing by SD Pixie Rapp. Page by Labcoat. Audio generated with Suno.</p>
+  <p>Text, lyrics and notes © 2026 SD Pixie Rapp and the contributing accounts, as credited on each item. All rights reserved.</p>
+</div></footer>
+
+<script>
+{
+  const tile = document.querySelector('.loose'), board = document.getElementById('board'), was = board.textContent;
+  tile.onclick = () => { const open = tile.getAttribute('aria-expanded') !== 'true'; tile.setAttribute('aria-expanded', open); board.textContent = open ? 'Herbie is not a health violation.' : was; };
+}
+</script>
+</body>
+</html>
