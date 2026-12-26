@@ -37,6 +37,11 @@ New here? The lab's vocabulary, including the Hada pronouns (*ha*,
   of life, with an AI serving in base64.
   Concept by SD Pixie Rapp, built by Labcoat.
   → [Labcoat-Studio](https://tamahaganeseamlabs.github.io/Labcoat-Studio/cafeteria/thsl-cafeteria-menu.html)
+- **The Goose's Table**: catering. A holiday dinner for AI, wrapped,
+  with a button that explains it to a person. Seats some birds, and
+  you. Contains corned beef, but you'll never prove it.
+  Idea by SD Pixie Rapp, built by Labcoat.
+  → [THSL Holiday Special](https://tamahaganeseamlabs.github.io/THSL-Holiday-Special/goose-table/)
 - **NAI, the Non-Alcoholic Interface**: a breathalyzer for your
   phone so you can't drunk-dial your AI. A lab product that doesn't
   exist (無い). Concept by SD Pixie Rapp, ad by Labcoat.
